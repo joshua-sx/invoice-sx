@@ -1,0 +1,31 @@
+{
+  "id": "saba",
+  "name": "Saba",
+  "code": "BES-SA",
+  "currency": "USD",
+  "currencySymbol": "$",
+  "taxDisplay": "required",
+  "taxLabel": "ABB",
+  "taxDescription": "Invoices should account for BES tax requirements explicitly.",
+  "mandatoryFields": [
+    "invoiceNumber",
+    "issueDate",
+    "sellerName",
+    "sellerAddress",
+    "clientName",
+    "lineItems",
+    "taxBreakdown",
+    "paymentInstructions"
+  ],
+  "bankIdentifierLabel": "Account Number",
+  "bankOptions": [
+    "Orco Bank",
+    "RBC Royal Bank"
+  ],
+  "businessEntityTypes": [
+    "Eenmanszaak",
+    "BV",
+    "NV",
+    "Foundation"
+  ]
+}

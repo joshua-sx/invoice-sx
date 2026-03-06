@@ -1,0 +1,31 @@
+{
+  "id": "aruba",
+  "name": "Aruba",
+  "code": "ABW",
+  "currency": "EUR",
+  "currencySymbol": "EUR",
+  "taxDisplay": "prohibited",
+  "taxLabel": "BBO",
+  "taxDescription": "Do not show tax as a separate customer-facing line item.",
+  "mandatoryFields": [
+    "invoiceNumber",
+    "issueDate",
+    "sellerName",
+    "clientName",
+    "lineItems",
+    "paymentInstructions"
+  ],
+  "bankIdentifierLabel": "Account Number",
+  "bankOptions": [
+    "Aruba Bank",
+    "Banco di Caribe Aruba",
+    "CMB",
+    "RBC Royal Bank"
+  ],
+  "businessEntityTypes": [
+    "Sole Proprietorship",
+    "VBA",
+    "NV",
+    "Foundation"
+  ]
+}

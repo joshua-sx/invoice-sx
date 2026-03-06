@@ -1,0 +1,32 @@
+{
+  "id": "bonaire",
+  "name": "Bonaire",
+  "code": "BES-BO",
+  "currency": "USD",
+  "currencySymbol": "$",
+  "taxDisplay": "required",
+  "taxLabel": "ABB",
+  "taxDescription": "Tax treatment should be explicit where applicable under BES rules.",
+  "mandatoryFields": [
+    "invoiceNumber",
+    "issueDate",
+    "sellerName",
+    "sellerAddress",
+    "clientName",
+    "lineItems",
+    "taxBreakdown",
+    "paymentInstructions"
+  ],
+  "bankIdentifierLabel": "IBAN",
+  "bankOptions": [
+    "Maduro & Curiel's Bank",
+    "Orco Bank",
+    "RBC Royal Bank"
+  ],
+  "businessEntityTypes": [
+    "Eenmanszaak",
+    "BV",
+    "NV",
+    "Foundation"
+  ]
+}

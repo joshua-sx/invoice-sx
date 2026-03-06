@@ -1,0 +1,31 @@
+{
+  "id": "sint-eustatius",
+  "name": "Sint Eustatius",
+  "code": "BES-SE",
+  "currency": "USD",
+  "currencySymbol": "$",
+  "taxDisplay": "required",
+  "taxLabel": "ABB",
+  "taxDescription": "Tax visibility is expected where tax applies.",
+  "mandatoryFields": [
+    "invoiceNumber",
+    "issueDate",
+    "sellerName",
+    "sellerAddress",
+    "clientName",
+    "lineItems",
+    "taxBreakdown",
+    "paymentInstructions"
+  ],
+  "bankIdentifierLabel": "Account Number",
+  "bankOptions": [
+    "Orco Bank",
+    "RBC Royal Bank"
+  ],
+  "businessEntityTypes": [
+    "Eenmanszaak",
+    "BV",
+    "NV",
+    "Foundation"
+  ]
+}

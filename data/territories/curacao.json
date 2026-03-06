@@ -1,0 +1,33 @@
+{
+  "id": "curacao",
+  "name": "Curaçao",
+  "code": "CUW",
+  "currency": "XCG",
+  "currencySymbol": "XCG",
+  "taxDisplay": "required",
+  "taxLabel": "OB",
+  "taxDescription": "Invoices should clearly show tax rates and collected tax.",
+  "mandatoryFields": [
+    "invoiceNumber",
+    "issueDate",
+    "sellerName",
+    "sellerTaxId",
+    "clientName",
+    "lineItems",
+    "taxBreakdown",
+    "paymentInstructions"
+  ],
+  "bankIdentifierLabel": "IBAN",
+  "bankOptions": [
+    "Banco di Caribe",
+    "MCB Curaçao",
+    "Orco Bank",
+    "RBC Royal Bank"
+  ],
+  "businessEntityTypes": [
+    "Eenmanszaak",
+    "BV",
+    "NV",
+    "Stichting"
+  ]
+}

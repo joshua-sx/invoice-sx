@@ -1,0 +1,32 @@
+{
+  "id": "sint-maarten",
+  "name": "Sint Maarten",
+  "code": "SXM",
+  "currency": "XCG",
+  "currencySymbol": "XCG",
+  "taxDisplay": "discouraged",
+  "taxLabel": "TOT",
+  "taxDescription": "Tax is generally handled quietly in customer-facing invoices.",
+  "mandatoryFields": [
+    "invoiceNumber",
+    "issueDate",
+    "sellerName",
+    "sellerAddress",
+    "clientName",
+    "lineItems",
+    "paymentInstructions"
+  ],
+  "bankIdentifierLabel": "Account Number",
+  "bankOptions": [
+    "Orco Bank",
+    "RBC Royal Bank",
+    "Republic Bank",
+    "Windward Islands Bank"
+  ],
+  "businessEntityTypes": [
+    "Sole Proprietorship",
+    "BV",
+    "NV",
+    "Foundation"
+  ]
+}
