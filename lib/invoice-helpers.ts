@@ -1,23 +1,28 @@
-import type { InvoiceDraft, TerritoryConfig } from "@/lib/types";
+import type { BusinessProfile, InvoiceDraft, TerritoryConfig, TerritoryRegistration } from "@/lib/types";
 import { createId } from "@/lib/utils";
 
-export function createDefaultDraft(territory: TerritoryConfig, id?: string): InvoiceDraft {
+export function createDefaultDraft(
+  territory: TerritoryConfig,
+  id?: string,
+  profile?: BusinessProfile,
+  registration?: TerritoryRegistration
+): InvoiceDraft {
   return {
     id: id ?? createId("inv"),
     territoryId: territory.id,
-    businessName: "",
-    businessType: territory.businessEntityTypes[0] ?? "",
-    businessTaxId: "",
-    businessAddress: "",
+    businessName: profile?.businessName ?? "",
+    businessType: registration?.businessType ?? territory.businessEntityTypes[0] ?? "",
+    businessTaxId: registration?.taxId ?? "",
+    businessAddress: registration?.address ?? "",
     clientName: "",
     clientAddress: "",
     invoiceNumber: "",
     issueDate: new Date().toISOString().slice(0, 10),
     dueDate: "",
     currency: territory.currency,
-    bankName: territory.bankOptions[0] ?? "",
-    bankIdentifier: "",
-    paymentInstructions: "",
+    bankName: registration?.bankName ?? territory.bankOptions[0] ?? "",
+    bankIdentifier: registration?.bankIdentifier ?? "",
+    paymentInstructions: registration?.paymentInstructions ?? "",
     notes: "",
     taxRate: territory.taxDisplay === "required" ? 6 : 0,
     lineItems: [

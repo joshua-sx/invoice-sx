@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { FileText, Plus } from "lucide-react";
 import { db } from "@/lib/db";
@@ -8,12 +9,15 @@ import { formatCurrency } from "@/lib/utils";
 import { computeTotals } from "@/lib/invoice-helpers";
 import { getTerritoryConfig } from "@/lib/territories";
 import { cn } from "@/lib/utils";
+import { SearchInput } from "@/components/ui/search-input";
 
 const STATUS_STYLES: Record<InvoiceStatus, string> = {
   draft: "bg-gray-100 text-gray-600",
   sent: "bg-blue-50 text-blue-600",
   paid: "bg-green-50 text-green-600",
 };
+
+const STATUS_FILTERS: (InvoiceStatus | "all")[] = ["all", "draft", "sent", "paid"];
 
 export function InvoiceList({
   selectedId,
@@ -24,7 +28,24 @@ export function InvoiceList({
   onSelect: (id: string) => void;
   onNew: () => void;
 }) {
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<InvoiceStatus | "all">("all");
   const invoices = useLiveQuery(() => db.invoices.orderBy("updatedAt").reverse().toArray(), []);
+
+  const filtered = useMemo(() => {
+    if (!invoices) return [];
+    return invoices.filter((inv) => {
+      if (statusFilter !== "all" && inv.status !== statusFilter) return false;
+      if (search) {
+        const q = search.toLowerCase();
+        return (
+          inv.invoiceNumber.toLowerCase().includes(q) ||
+          inv.clientName.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [invoices, search, statusFilter]);
 
   return (
     <div className="flex h-full flex-col border-r border-n-border bg-n-bg/30">
@@ -42,6 +63,28 @@ export function InvoiceList({
         </button>
       </div>
 
+      {/* Search + filter */}
+      <div className="border-b border-n-border px-3 py-2 space-y-2">
+        <SearchInput value={search} onChange={setSearch} placeholder="Search invoices..." />
+        <div className="flex gap-1">
+          {STATUS_FILTERS.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => setStatusFilter(s)}
+              className={cn(
+                "rounded px-2 py-0.5 text-[11px] font-medium capitalize transition",
+                statusFilter === s
+                  ? "bg-n-text text-white"
+                  : "text-n-secondary hover:bg-n-hover"
+              )}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="flex-1 overflow-y-auto">
         {!invoices || invoices.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
@@ -55,9 +98,11 @@ export function InvoiceList({
               Create your first invoice
             </button>
           </div>
+        ) : filtered.length === 0 ? (
+          <p className="px-3 py-6 text-center text-sm text-n-secondary">No matches</p>
         ) : (
           <div className="py-1">
-            {invoices.map((inv) => (
+            {filtered.map((inv) => (
               <InvoiceRow
                 key={inv.id}
                 invoice={inv}

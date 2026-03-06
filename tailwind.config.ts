@@ -15,7 +15,10 @@ const config: Config = {
         "n-bg": "#F7F6F3",
         "n-hover": "#EFEFED",
         "n-blue": "#2383E2",
-        "n-placeholder": "#C4C4C0"
+        "n-placeholder": "#C4C4C0",
+        "n-green": "#0F7B6C",
+        "n-yellow": "#CB912F",
+        "n-red": "#E03E3E"
       },
       fontFamily: {
         sans: [

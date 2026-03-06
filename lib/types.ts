@@ -48,6 +48,7 @@ export type InvoiceStatus = "draft" | "sent" | "paid";
 
 export type Invoice = InvoiceDraft & {
   status: InvoiceStatus;
+  clientId?: string;
   createdAt: string;
   sentAt?: string;
   paidAt?: string;
@@ -56,10 +57,13 @@ export type Invoice = InvoiceDraft & {
 export type Client = {
   id: string;
   name: string;
+  companyName?: string;
   address: string;
   email?: string;
   phone?: string;
+  taxId?: string;
   territoryId: string;
+  defaultCurrency?: string;
   notes?: string;
   createdAt: string;
   updatedAt: string;
@@ -68,4 +72,42 @@ export type Client = {
 export type ValidationError = {
   field: string;
   message: string;
+};
+
+export type BusinessProfile = {
+  id: string;
+  businessName: string;
+  businessLogo?: string;
+  primaryTerritoryId: string;
+  email?: string;
+  phone?: string;
+  website?: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type TerritoryRegistration = {
+  id: string;
+  profileId: string;
+  territoryId: string;
+  businessType: string;
+  taxId: string;
+  address: string;
+  bankName: string;
+  bankIdentifier: string;
+  paymentInstructions: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type AppSettings = {
+  id: string;
+  invoicePrefix?: string;
+  invoiceStartNumber?: number;
+  defaultDueDateDays: number;
+  defaultNotes?: string;
+  dateFormat: "us" | "eu" | "iso";
+  createdAt: string;
+  updatedAt: string;
 };

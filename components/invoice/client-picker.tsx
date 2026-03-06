@@ -17,7 +17,7 @@ export function ClientPicker({
   clientName: string;
   clientAddress: string;
   territoryId: string;
-  onSelect: (name: string, address: string) => void;
+  onSelect: (name: string, address: string, clientId?: string) => void;
   error?: string;
 }) {
   const [query, setQuery] = useState("");
@@ -47,7 +47,7 @@ export function ClientPicker({
   }, [open]);
 
   function handleSelect(client: Client) {
-    onSelect(client.name, client.address);
+    onSelect(client.name, client.address, client.id);
     setOpen(false);
     setQuery("");
   }

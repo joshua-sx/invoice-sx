@@ -147,6 +147,26 @@ input[type="number"]::-webkit-outer-spin-button {
   animation: fade-in 120ms ease-out;
 }
 
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 200ms ease-out;
+}
+
+/* Safe area for mobile bottom tab bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 /* ── Print ────────────────────────────────────────────────── */
 
 @media print {

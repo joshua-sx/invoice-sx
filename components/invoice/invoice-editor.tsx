@@ -169,9 +169,13 @@ export function InvoiceEditor({
               clientName={draft.clientName}
               clientAddress={draft.clientAddress}
               territoryId={draft.territoryId}
-              onSelect={(name, address) => {
-                onUpdate("clientName", name);
-                onUpdate("clientAddress", address);
+              onSelect={(name, address, clientId) => {
+                onCommit((current) => ({
+                  ...current,
+                  clientName: name,
+                  clientAddress: address,
+                  ...(clientId ? { clientId } : {}),
+                }));
               }}
               error={getFieldError(errors, "clientName")}
             />
